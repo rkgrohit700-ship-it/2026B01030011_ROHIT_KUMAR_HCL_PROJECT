@@ -1,0 +1,88 @@
+// ============================================================================
+// DAX Measures for Credit Card Fraud Pattern Analysis (Table: fraud_detection_results)
+// ============================================================================
+
+Total Transactions = COUNTROWS('fraud_detection_results')
+
+Total Spend = SUM('fraud_detection_results'[amt])
+
+Labelled Fraud Count =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[is_fraud] = 1
+)
+
+Labelled Fraud Rate % =
+DIVIDE([Labelled Fraud Count], [Total Transactions], 0)
+
+Fraud Dollar Exposure =
+CALCULATE(
+    SUM('fraud_detection_results'[amt]),
+    'fraud_detection_results'[is_fraud] = 1
+)
+
+Flagged Count (Baseline 3-Rule) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[fraud_flag] = 1
+)
+
+True Positives (Baseline) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[fraud_flag] = 1,
+    'fraud_detection_results'[is_fraud] = 1
+)
+
+False Positives (Baseline) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[fraud_flag] = 1,
+    'fraud_detection_results'[is_fraud] = 0
+)
+
+False Negatives (Baseline) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[fraud_flag] = 0,
+    'fraud_detection_results'[is_fraud] = 1
+)
+
+Precision % (Baseline) =
+DIVIDE([True Positives (Baseline)], [Flagged Count (Baseline 3-Rule)], 0)
+
+Recall % (Baseline) =
+DIVIDE([True Positives (Baseline)], [Labelled Fraud Count], 0)
+
+F1 Score % (Baseline) =
+VAR P = [Precision % (Baseline)]
+VAR R = [Recall % (Baseline)]
+RETURN DIVIDE(2 * P * R, P + R, 0)
+
+// --- Enhanced 4-Rule Engine Measures ---
+
+Flagged Count (4-Rule) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[enhanced_fraud_flag] = 1
+)
+
+True Positives (4-Rule) =
+CALCULATE(
+    COUNTROWS('fraud_detection_results'),
+    'fraud_detection_results'[enhanced_fraud_flag] = 1,
+    'fraud_detection_results'[is_fraud] = 1
+)
+
+Precision % (4-Rule) =
+DIVIDE([True Positives (4-Rule)], [Flagged Count (4-Rule)], 0)
+
+Recall % (4-Rule) =
+DIVIDE([True Positives (4-Rule)], [Labelled Fraud Count], 0)
+
+// --- Midnight / Night Window KPI ---
+
+Midnight Hour 0 Fraud Rate % =
+VAR MidnightTxns = CALCULATE(COUNTROWS('fraud_detection_results'), 'fraud_detection_results'[hour] = 0)
+VAR MidnightFrauds = CALCULATE(COUNTROWS('fraud_detection_results'), 'fraud_detection_results'[hour] = 0, 'fraud_detection_results'[is_fraud] = 1)
+RETURN DIVIDE(MidnightFrauds, MidnightTxns, 0)

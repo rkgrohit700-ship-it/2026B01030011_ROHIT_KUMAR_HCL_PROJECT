@@ -1,0 +1,8 @@
+Rule,Flagged,True_Positives,False_Positives,False_Negatives,True_Negatives,Precision_Pct,Recall_Pct,F1_Score_Pct
+Rule 1: High Amount (> $208.76),3710,1095,2615,142,96148,29.51,88.52,44.27
+Rule 2: Night Window (22:00-03:59),15646,928,14718,309,84045,5.93,75.02,10.99
+Rule 3: Velocity (>= 3 txns / 24h),1521,20,1501,1217,97262,1.31,1.62,1.45
+Rule 4: Geo Distance (> 100 km),1646,1162,484,75,98279,70.6,93.94,80.61
+Baseline Combined (3 Rules >= 2),1430,822,608,415,98155,57.48,66.45,61.64
+Enhanced Combined (4 Rules >= 2),1890,1184,706,53,98057,62.65,95.72,75.73
+Strict Combined (4 Rules >= 3),778,772,6,465,98757,99.23,62.41,76.63
