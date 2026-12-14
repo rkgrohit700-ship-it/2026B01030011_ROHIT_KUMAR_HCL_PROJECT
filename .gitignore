@@ -5,10 +5,6 @@ __pycache__/
 .venv/
 venv/
 
-# Large local datasets (regenerate via src/run_fraud_pipeline.py)
-*.csv
-!reports/rule_metrics_summary.csv
-
 # Power BI temp / cache
 *.pbix.tmp
 ~$*.pbix
