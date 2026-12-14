@@ -1,0 +1,57 @@
+erDiagram
+    DIM_CARDHOLDER ||--o{ FACT_TRANSACTIONS : "1:N (cardholder_key)"
+    DIM_MERCHANT   ||--o{ FACT_TRANSACTIONS : "1:N (merchant_key)"
+    DIM_DATE       ||--o{ FACT_TRANSACTIONS : "1:N (date_key)"
+
+    DIM_CARDHOLDER {
+        NUMBER cardholder_key PK
+        NUMBER cc_num UK
+        VARCHAR2 first_name
+        VARCHAR2 last_name
+        CHAR gender
+        DATE dob
+        VARCHAR2 job_title
+        VARCHAR2 city
+        CHAR state_code
+        NUMBER zip_code
+        NUMBER home_lat
+        NUMBER home_long
+        NUMBER city_pop
+    }
+
+    DIM_MERCHANT {
+        NUMBER merchant_key PK
+        VARCHAR2 merchant_name
+        VARCHAR2 category
+    }
+
+    DIM_DATE {
+        NUMBER date_key PK
+        DATE full_date UK
+        NUMBER year_num
+        NUMBER month_num
+        VARCHAR2 month_name
+        NUMBER day_of_month
+        VARCHAR2 day_of_week
+        NUMBER is_weekend
+    }
+
+    FACT_TRANSACTIONS {
+        NUMBER trans_key PK
+        VARCHAR2 trans_num UK
+        NUMBER cardholder_key FK
+        NUMBER merchant_key FK
+        NUMBER date_key FK
+        NUMBER cc_num
+        TIMESTAMP trans_dt
+        NUMBER trans_hour
+        NUMBER amt
+        VARCHAR2 amt_band
+        NUMBER age_at_txn
+        VARCHAR2 age_group
+        NUMBER distance_km
+        NUMBER amt_imputed
+        NUMBER amt_outlier
+        NUMBER is_night
+        NUMBER is_fraud
+    }
